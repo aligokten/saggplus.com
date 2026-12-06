@@ -62,7 +62,8 @@ denetle() { # açıklama, beklenen kod, curl argümanları…
 denetle "Doğrulama sayfası (uygulama)" 200 http://127.0.0.1:3000/dogrula/AAAA-AAAA-AAAA
 denetle "Doğrulama sayfası (akustik.saggplus.com)" 200 https://akustik.saggplus.com/dogrula/AAAA-AAAA-AAAA
 denetle "Rapor yükleme ucu oturum istiyor" 401 -X POST https://akustik.saggplus.com/api/akustik/rapor
-denetle "Hesap aracı hâlâ girişle korunuyor" 302 https://akustik.saggplus.com/
+denetle "Tanıtım sayfası (girişsiz /)" 200 https://akustik.saggplus.com/
+denetle "Hesap aracı dosyaları girişle korunuyor" 302 https://akustik.saggplus.com/js/uygulama.js
 
 if [ "$basarisiz" = 0 ]; then
   printf '\n\033[1;32mKurulum tamam. Rapordaki QR kod artık doğrulama sayfasını açar.\033[0m\n'
