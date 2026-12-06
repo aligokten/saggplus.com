@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "Giriş | SAGG Akustik Hesap Aracı",
-  robots: { index: false, follow: false },
-};
+import AnimatedBackground from "@/components/AnimatedBackground";
 
 export default function AkustikLayout({ children }: { children: React.ReactNode }) {
-  return <div className="min-h-screen">{children}</div>;
+  return (
+    <div className="min-h-screen flex flex-col flex-1">
+      <AnimatedBackground />
+      {children}
+    </div>
+  );
 }

@@ -2,7 +2,7 @@
 
 import { Suspense, useState, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { AudioLines } from "lucide-react";
+import { ArrowLeft, AudioLines } from "lucide-react";
 
 /** Yalnızca aynı sitedeki bir yola dönülür; açık yönlendirmeye izin verilmez. */
 function safeNext(value: string | null): string {
@@ -41,12 +41,23 @@ function LoginForm() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
-      <div className="w-full max-w-sm rounded-3xl glass p-8">
+    <div className="min-h-screen flex flex-col items-center justify-center px-4 py-10">
+      <div className="w-full max-w-sm">
+        {/* akustik.saggplus.com'da "/" Next.js rotası değil, Nginx'in yönettiği
+            adrestir; bu yüzden <Link> değil, tam sayfa yükleyen <a> kullanılır. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a
+          href="/"
+          className="inline-flex items-center gap-2 text-sm font-medium text-ink-muted hover:text-ink transition-colors"
+        >
+          <ArrowLeft size={16} /> Ana sayfa
+        </a>
+      </div>
+      <div className="mt-4 w-full max-w-sm rounded-3xl glass p-8">
         <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent">
           <AudioLines size={22} />
         </div>
-        <h1 className="mt-6 text-xl font-semibold">SAGG Akustik Hesap Aracı</h1>
+        <h1 className="mt-6 text-xl font-semibold">SAGG Akustik Hesap Paneli</h1>
         <p className="mt-1 text-sm text-ink-muted">
           Size iletilen e-posta adresi ve şifre ile giriş yapın.
         </p>
@@ -85,10 +96,12 @@ function LoginForm() {
         </form>
 
         <p className="mt-6 text-xs text-ink-muted">
-          Demo hesapları ilk girişten itibaren 24 saat geçerlidir. Satın alma ve bilgi için{" "}
-          <a href="mailto:info@saggplus.com" className="text-ink underline">
-            info@saggplus.com
+          Demo hesapları ilk girişten itibaren 24 saat geçerlidir. Hesabınız yoksa{" "}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+          <a href="/#talep" className="text-ink underline">
+            demo ya da abonelik talep edin
           </a>
+          .
         </p>
       </div>
     </div>
