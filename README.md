@@ -107,6 +107,19 @@ Akış: Nginx her isteği `auth_request` ile `/api/akustik/dogrula` ucuna sorar;
 `/akustik/giris` sayfasına yönlendirir. Hesap aracı `/api/akustik/oturum` ucundan demo kalan süresini
 okuyup üst çubukta gösterir; süre dolunca sayfayı yeniler ve kullanıcı giriş sayfasına düşer.
 
+### Tanıtım sayfası ve talep formu
+
+Giriş yapmamış ziyaretçi akustik.saggplus.com ana adresinde tek sayfalık tanıtım sayfasını görür
+(`src/app/akustik/page.tsx`; Nginx `/` isteğini oturum yoksa `/akustik` rotasına yönlendirir).
+Giriş yapmış kullanıcı aynı adreste doğrudan hesap aracını görür. Sağ üstteki **Panele Giriş**
+düğmesi `/akustik/giris` sayfasına gider.
+
+- Sayfadaki metinler (özellikler, abonelik ve ödeme koşulları): `src/lib/akustikContent.ts`.
+- Talep formu `/api/akustik/talep` ucuna gönderilir; kayıt admin panelinde **Mesajlar**
+  (`/admin/messages`) altına düşer ve telefon bildirimi (Telegram / ntfy) gönderilir.
+- Bu sayfa için Nginx'te ek `location` blokları gerekir; güncel hali
+  [`docs/akustik-nginx.saggplus.conf`](docs/akustik-nginx.saggplus.conf) dosyasındadır.
+
 ## Telefon bildirimleri (Telegram / ntfy)
 
 İletişim formu veya staj başvuru formu gönderildiğinde telefona anlık bildirim
