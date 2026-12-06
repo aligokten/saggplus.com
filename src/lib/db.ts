@@ -105,6 +105,24 @@ db.exec(`
     revoked_at TEXT,
     revoke_reason TEXT NOT NULL DEFAULT ''
   );
+
+  -- Akustik rapor doğrulama kayıtları. QR kod akustik.saggplus.com/dogrula/<kod>
+  -- adresini açar; PDF dosyası data/raporlar/<kod>.pdf olarak saklanır.
+  CREATE TABLE IF NOT EXISTS rapor_dogrulama (
+    kod TEXT PRIMARY KEY,
+    proje_ad TEXT NOT NULL DEFAULT '',
+    rapor_kodu TEXT NOT NULL DEFAULT '',
+    uzman TEXT NOT NULL DEFAULT '',
+    rapor_tarihi TEXT NOT NULL DEFAULT '',
+    uygulama_surumu TEXT NOT NULL DEFAULT '',
+    yukleyen_id TEXT NOT NULL,
+    yukleyen_email TEXT NOT NULL,
+    sha256 TEXT NOT NULL,
+    boyut INTEGER NOT NULL,
+    olusturma TEXT NOT NULL,
+    guncelleme TEXT NOT NULL,
+    iptal_tarihi TEXT
+  );
 `);
 
 const internshipColumns = db

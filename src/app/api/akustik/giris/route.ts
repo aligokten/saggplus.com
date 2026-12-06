@@ -44,10 +44,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: result.error }, { status: 401 });
   }
 
+  // Masaüstü uygulaması çerez tutmaz: oturum anahtarını gövdede alır ve
+  // rapor yüklerken `Authorization: Bearer` başlığıyla geri gönderir.
+  const masaustu = req.headers.get("x-sagg-istemci") === "masaustu";
   const res = NextResponse.json({
     ok: true,
     kind: result.user.kind,
     expires_at: result.user.expires_at,
+    ...(masaustu ? { token: result.token, maxAgeSeconds: result.maxAgeSeconds } : {}),
   });
   res.cookies.set(AKUSTIK_COOKIE, result.token, {
     httpOnly: true,

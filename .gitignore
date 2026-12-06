@@ -39,6 +39,7 @@ yarn-error.log*
 /data/*.db-journal
 /data/*.db-wal
 /data/*.db-shm
+/data/raporlar/
 
 # vercel
 .vercel

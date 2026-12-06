@@ -175,3 +175,37 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ---------- akustik rapor doğrulama sayfası ---------- */
+.rapor-sayfa {
+  margin: 0;
+  max-width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  background: #fff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.rapor-sayfa canvas {
+  display: block;
+  max-width: 100%;
+  height: auto !important;
+}
+.rapor-sayfa-etiket {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #064e3b;
+  background: #d1fae5;
+  border-bottom: 1px solid #6ee7b7;
+}
+.rapor-sayfa-no {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #047857;
+  white-space: nowrap;
+}

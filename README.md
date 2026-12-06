@@ -138,6 +138,35 @@ arama açılır, altında **WhatsApp** ve **Panel** düğmeleri olur.
 4. Sunucuda `.env` dosyasına `NTFY_TOPIC=<konu-adı>` ekleyip
    `pm2 restart saggplus --update-env` çalıştırın.
 
+## Akustik rapor doğrulama (QR kod)
+
+SAGG Akustik Hesap Aracı, rapor PDF'inin kapağına ve sayfa altlarına
+`https://akustik.saggplus.com/dogrula/<kod>` adresini taşıyan bir QR kod basar. PDF
+kaydedilince dijital kopyası bu uygulamaya yüklenir; QR'ı okutan kişi doğrulama sayfasında
+raporun her sayfasını şu etiketle görür:
+
+> Bu akustik hesap raporu [tarih] tarihinde SAGG AKUSTİK HESAP PROGRAMI © kullanılarak
+> Akustik Uzmanı [ad soyad] tarafından hazırlanmıştır.
+
+| Yol | Ne yapar |
+|---|---|
+| `GET /dogrula/<kod>` | Herkese açık doğrulama sayfası: etiket, künye, SHA-256, sayfalar (pdf.js), PDF indirme. Kayıtsız kod "doğrulanamadı", iptal edilen "iptal edilmiştir" der. |
+| `GET /api/dogrula/<kod>/pdf` | PDF'in kendisi (`?indir` ile indirme). İptal edilen raporda 404. |
+| `POST /api/akustik/rapor` | Yükleme (multipart: `pdf`, `kod`, `projeAd`, `raporKodu`, `uzman`, `tarih`, `uygulamaSurumu`). Kimlik: akustik oturum çerezi ya da `Authorization: Bearer` (masaüstü). |
+| `PATCH /api/admin/akustik/raporlar/<kod>` | Yönetici: `{ "iptal": true/false }`. |
+
+Kurallar: yalnızca etkin, demo olmayan akustik hesapları yükleyebilir; bir kod ilk
+yükleyenindir (başka hesap 409 alır), sahibi yeniden yükleyebilir; PDF en çok 40 MB ve `%PDF-`
+ile başlamalıdır. Masaüstü uygulaması `/api/akustik/giris` isteğine `X-Sagg-Istemci: masaustu`
+başlığı ekler ve oturum anahtarını yanıtın gövdesinde alır.
+
+PDF'ler `data/raporlar/<kod>.pdf`, kayıtlar SQLite `rapor_dogrulama` tablosunda tutulur
+(`data/` kalıcı diskte olmalı, yedeğe dahil edin). Yönetim: `/admin/akustik` sayfasının altındaki
+**Doğrulanmış raporlar** listesi (iptal / geri al).
+
+Nginx: `/dogrula/`, `/api/dogrula/` korumasız, `/api/akustik/rapor` için
+`client_max_body_size 45m` (bkz. `docs/akustik-nginx.saggplus.conf`).
+
 ## E-posta gönderimini aktifleştirme
 
 Şu an iletişim formu gönderileri yalnızca veritabanına kaydediliyor ve
