@@ -165,7 +165,18 @@ PDF'ler `data/raporlar/<kod>.pdf`, kayıtlar SQLite `rapor_dogrulama` tablosunda
 **Doğrulanmış raporlar** listesi (iptal / geri al).
 
 Nginx: `/dogrula/`, `/api/dogrula/` korumasız, `/api/akustik/rapor` için
-`client_max_body_size 45m` (bkz. `docs/akustik-nginx.saggplus.conf`).
+`client_max_body_size 45m` (bkz. `docs/akustik-nginx.saggplus.conf`). Hesap aracının bloğunda
+bilinmeyen adres `=404` döner; `/index.html`'e düşmek, `/dogrula/` bloğu yokken QR adresinin
+hesap aracını biçimsiz (css/js'siz) açmasına yol açıyordu.
+
+**Sunucuda kurulum/güncelleme** (tek adım; denetimleri de yapar):
+
+```bash
+cd ~/saggplus.com
+git fetch origin claude/wonderful-darwin-9oyzk0
+git merge --ff-only origin/claude/wonderful-darwin-9oyzk0
+bash scripts/akustik-sunucu-guncelle.sh
+```
 
 ## E-posta gönderimini aktifleştirme
 
