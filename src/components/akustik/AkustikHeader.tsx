@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { LogIn, Menu, X } from "lucide-react";
 import { akustikNav } from "@/lib/akustikContent";
@@ -35,7 +34,17 @@ export default function AkustikHeader() {
           }`}
         >
           <a href="#top" aria-label="SAGG Akustik Hesap ana sayfa" className="flex items-center gap-3">
-            <Image src={logo} alt="SAGG+" className="h-9 w-auto" priority />
+            {/* Hesap aracının kendi logosu; dosya araçla birlikte durur ve Nginx sunar.
+                Bulunamazsa (yerel geliştirme) SAGG+ logosuna düşülür. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/assets/logo.png"
+              alt="SAGG Akustik Hesap"
+              className="h-9 w-auto max-w-[9rem] object-contain"
+              onError={(e) => {
+                if (!e.currentTarget.src.endsWith(logo.src)) e.currentTarget.src = logo.src;
+              }}
+            />
             <span className="text-sm font-semibold leading-tight text-ink">
               Akustik Hesap
               <span className="block text-[10px] font-medium uppercase tracking-[0.2em] text-ink-muted">
