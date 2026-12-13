@@ -5,7 +5,6 @@ import {
   ArrowRight,
   Box,
   Check,
-  CheckCircle2,
   Database,
   FileText,
   Info,
@@ -27,6 +26,8 @@ import {
   akustikSteps,
   type AkustikFeatureIcon,
 } from "@/lib/akustikContent";
+import heroOda from "@/assets/akustik/hero-oda.webp";
+import heroOda900 from "@/assets/akustik/hero-oda-900.webp";
 import SectionHeading from "../SectionHeading";
 import InstagramIcon from "../icons/InstagramIcon";
 import RevealText from "../motion/RevealText";
@@ -86,16 +87,24 @@ function Hero() {
           </motion.p>
 
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
-            <RevealText mode="load" delay={0.2} stagger={0.07} text="Ruhsat için" />{" "}
+            <RevealText mode="load" delay={0.2} stagger={0.07} text="Mimari projeden" />{" "}
             <RevealText
               mode="load"
               delay={0.34}
               stagger={0.07}
-              text="akustik hesabı,"
-              wordClassName="bg-gradient-to-r from-accent via-[#ff8a5c] to-accent-3 bg-clip-text text-transparent"
-            />{" "}
-            <RevealText mode="load" delay={0.48} stagger={0.07} text="yönetmeliğe uygun ve hızlı." />
+              text="akustik rapora."
+              wordClassName="text-accent"
+            />
           </h1>
+
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.7, ease: EASE }}
+            className="mt-5 text-lg sm:text-xl font-medium text-ink"
+          >
+            Tek proje. Tek program. Tek rapor.
+          </motion.p>
 
           <motion.div
             initial={{ scaleX: 0 }}
@@ -135,117 +144,37 @@ function Hero() {
           </motion.div>
         </div>
 
-        <PanelPreview />
+        <HeroGorseli />
       </div>
     </section>
   );
 }
 
-// Temsili katmanlar: genişlikler görsel amaçlıdır, gerçek bir hesap sonucu değildir.
-const PREVIEW_LAYERS = [
-  { name: "Alçı sıva", detail: "2 cm", width: "22%" },
-  { name: "Tuğla duvar", detail: "19 cm", width: "78%" },
-  { name: "Taş yünü", detail: "5 cm", width: "44%" },
-  { name: "Alçı levha", detail: "1,25 cm", width: "18%" },
-];
-
-/** Panelin nasıl çalıştığını anlatan hareketli, temsili arayüz kartı. */
-function PanelPreview() {
+/** Kesiti alınmış iki oda: ortak duvardan geçen ses (afişin sağ yarısı). */
+function HeroGorseli() {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40, rotateX: 12 }}
-      animate={{ opacity: 1, y: 0, rotateX: 0 }}
-      transition={{ duration: 1.1, delay: 0.5, ease: EASE }}
-      style={{ transformPerspective: 1200 }}
-      className="relative"
-      aria-hidden="true"
+      initial={{ opacity: 0, scale: 1.04, y: 24 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      transition={{ duration: 1.3, delay: 0.3, ease: EASE }}
+      className="relative -mx-4 sm:-mx-6 lg:mx-0 lg:-mr-24 xl:-mr-40"
     >
-      <div className="glass-strong rounded-3xl p-6 sm:p-7 shadow-2xl shadow-black/40">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-accent">
-              Katman editörü
-            </p>
-            <p className="mt-1 text-sm font-semibold text-ink">Daireler arası duvar</p>
-          </div>
-          <span className="rounded-full border border-white/10 px-3 py-1 text-[10px] uppercase tracking-widest text-ink-muted">
-            Temsili ekran
-          </span>
-        </div>
-
-        <div className="mt-6 flex flex-col gap-3">
-          {PREVIEW_LAYERS.map((layer, i) => (
-            <div key={layer.name}>
-              <div className="flex items-center justify-between text-xs">
-                <span className="text-ink">{layer.name}</span>
-                <span className="tabular-nums text-ink-muted">{layer.detail}</span>
-              </div>
-              <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-white/5">
-                <motion.div
-                  initial={{ width: 0 }}
-                  animate={{ width: layer.width }}
-                  transition={{ duration: 1, delay: 1.1 + i * 0.18, ease: EASE }}
-                  className="h-full rounded-full bg-gradient-to-r from-accent to-[#ff8a5c]"
-                />
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Duvara çarpıp sönümlenen ses dalgası */}
-        <svg viewBox="0 0 400 70" className="mt-6 w-full" fill="none">
-          <motion.path
-            d="M0 35 Q 12 5 24 35 T 48 35 T 72 35 T 96 35 T 120 35 T 144 35 T 168 35"
-            stroke="var(--accent)"
-            strokeWidth="2"
-            strokeLinecap="round"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 1.2, delay: 1.6, ease: "easeInOut" }}
-          />
-          <motion.rect
-            x="176"
-            y="4"
-            width="22"
-            height="62"
-            rx="4"
-            fill="rgba(255,255,255,0.12)"
-            stroke="rgba(255,255,255,0.3)"
-            initial={{ opacity: 0, scaleY: 0 }}
-            animate={{ opacity: 1, scaleY: 1 }}
-            transition={{ duration: 0.6, delay: 1.3, ease: EASE }}
-          />
-          <motion.path
-            d="M206 35 Q 218 25 230 35 T 254 35 T 278 35 T 302 35 T 326 35 T 350 35 T 374 35 T 398 35"
-            stroke="rgba(245,247,251,0.45)"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            initial={{ pathLength: 0 }}
-            animate={{ pathLength: 1 }}
-            transition={{ duration: 1.2, delay: 2.6, ease: "easeInOut" }}
-          />
-        </svg>
-
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 3.4, ease: EASE }}
-          className="mt-5 flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3"
-        >
-          <div>
-            <p className="text-[11px] uppercase tracking-widest text-ink-muted">Yönetmelik kontrolü</p>
-            <p className="mt-0.5 text-sm font-semibold text-ink">Sınır değeri karşılıyor</p>
-          </div>
-          <motion.span
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ type: "spring", stiffness: 220, damping: 14, delay: 3.6 }}
-            className="grid h-10 w-10 place-items-center rounded-full bg-accent/15 text-accent"
-          >
-            <CheckCircle2 size={22} />
-          </motion.span>
-        </motion.div>
-      </div>
+      {/* Kenarlar sayfanın arka planına yumuşakça karışır. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={heroOda.src}
+        srcSet={`${heroOda900.src} 900w, ${heroOda.src} 1600w`}
+        sizes="(min-width: 1024px) 60vw, 100vw"
+        width={heroOda.width}
+        height={heroOda.height}
+        alt="Kesiti alınmış iki oda: hoparlörden çıkan ses dalgaları turuncu renkle vurgulanan ortak duvara çarpıyor."
+        fetchPriority="high"
+        className="h-auto w-full select-none"
+        style={{
+          maskImage: "radial-gradient(ellipse closest-side at 50% 50%, #000 62%, transparent 100%)",
+          WebkitMaskImage: "radial-gradient(ellipse closest-side at 50% 50%, #000 62%, transparent 100%)",
+        }}
+      />
     </motion.div>
   );
 }

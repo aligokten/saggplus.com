@@ -3,6 +3,7 @@ import AkustikHeader from "@/components/akustik/AkustikHeader";
 import AkustikLanding from "@/components/akustik/AkustikLanding";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { AKUSTIK_URL, akustik } from "@/lib/akustikContent";
+import paylasim from "@/assets/akustik/paylasim.jpg";
 
 // akustik.saggplus.com'un ana sayfası. Nginx, oturumu olmayan ziyaretçiye "/"
 // adresinde bu sayfayı, oturumu olana hesap panelini gösterir; ikisi aynı
@@ -23,7 +24,16 @@ export const metadata: Metadata = {
     siteName: akustik.name,
     title,
     description: akustik.description,
+    images: [
+      {
+        url: `${AKUSTIK_URL}${paylasim.src}`,
+        width: paylasim.width,
+        height: paylasim.height,
+        alt: "SAGG Akustik Hesap: Mimari projeden akustik rapora.",
+      },
+    ],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function AkustikHomePage() {
