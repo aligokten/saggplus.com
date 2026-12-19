@@ -7,8 +7,8 @@ Next.js ile geliştirilmiş kurumsal web sitesi. Proje yönetimi için bir admin
 
 - **Anasayfa**: Hero, Hizmetlerimiz, Projeler, Hakkımızda, İletişim bölümleri, dinamik
   koyu gradient arkaplan.
-- **Projeler**: Glassmorphism kart slider'ı; bir projeye tıklanınca arkaplanı
-  buzlu (blur) bir modal içinde görsel slaytı, başlık ve proje bilgileri açılır.
+- **Projeler** — kartlara tıklanınca projenin kendi sayfası (`/projeler/<proje-adi>`) açılır:
+  görsel galerisi, açıklama, teklif çağrısı ve diğer projeler. Sayfalar site haritasına otomatik eklenir.
 - **İletişim formu**: Gönderilen mesajlar veritabanına kaydedilir ve `/admin/messages`
   sayfasında listelenir. **E-posta gönderimi şu an aktif değildir** (bkz. aşağıdaki
   "E-posta gönderimini aktifleştirme" bölümü).
@@ -178,7 +178,7 @@ src/
     (site)/          Genel site (anasayfa) — Header + arkaplan animasyonu içerir
     admin/           Admin paneli sayfaları
     api/             API route'ları (projeler, iletişim, admin auth)
-  components/        Site bileşenleri (Hero, Projects, ProjectModal, Footer, ...)
+  components/        Site bileşenleri (Hero, ProjectGrid, ProjectGallery, Footer, ...)
   components/admin/  Admin paneli bileşenleri
   lib/               content.ts (statik metinler), db.ts, projects.ts, contact.ts, auth.ts
 data/                SQLite veritabanı (git'e dahil değil)

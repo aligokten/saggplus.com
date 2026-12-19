@@ -76,6 +76,17 @@ export function getProjectBySlug(slug: string): Project | null {
   return row ? rowToProject(row) : null;
 }
 
+/** Aynı kategoriden (yetmezse diğerlerinden) yayındaki başka projeler. */
+export function listRelatedProjects(project: Project, count = 3): Project[] {
+  const rows = db
+    .prepare(
+      `SELECT * FROM projects WHERE published = 1 AND id != ?
+       ORDER BY (category = ?) DESC, sort_order ASC, created_at DESC LIMIT ?`
+    )
+    .all(project.id, project.category, count) as ProjectRow[];
+  return rows.map(rowToProject);
+}
+
 function slugify(title: string): string {
   const map: Record<string, string> = {
     ç: "c", Ç: "c", ğ: "g", Ğ: "g", ı: "i", İ: "i",

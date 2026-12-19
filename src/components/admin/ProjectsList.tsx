@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowDown, ArrowUp, Pencil, Plus, Trash2, EyeOff } from "lucide-react";
+import { ArrowDown, ArrowUp, ExternalLink, Pencil, Plus, Trash2, EyeOff } from "lucide-react";
 import type { Project } from "@/lib/projects";
 
 export default function ProjectsList({ projects }: { projects: Project[] }) {
@@ -108,6 +108,18 @@ export default function ProjectsList({ projects }: { projects: Project[] }) {
               >
                 <ArrowDown size={15} />
               </button>
+              {Boolean(project.published) && (
+                <a
+                  href={`/projeler/${project.slug}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Sayfayı sitede aç"
+                  title="Sayfayı sitede aç"
+                  className="grid h-9 w-9 place-items-center rounded-full hover:bg-white/10 transition-colors"
+                >
+                  <ExternalLink size={15} />
+                </a>
+              )}
               <Link
                 href={`/admin/projects/${project.id}`}
                 aria-label="Düzenle"

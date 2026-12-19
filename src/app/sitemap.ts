@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { listProjects } from "@/lib/projects";
 import { SITE_URL } from "@/lib/seo";
 
 // Sitemap istek anında üretilir; proje/hizmet içeriği admin panelinden değişir.
@@ -7,8 +8,12 @@ export const dynamic = "force-dynamic";
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
 
-  // Proje detayları şu an modal içinde açılıyor (ayrı URL yok). /projeler/[slug]
-  // sayfaları eklendiğinde buraya listProjects() ile eklenmeli.
+  const projects = listProjects({ onlyPublished: true }).map((p) => ({
+    url: `${SITE_URL}/projeler/${p.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   return [
     {
       url: `${SITE_URL}/`,
@@ -22,5 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    ...projects,
   ];
 }

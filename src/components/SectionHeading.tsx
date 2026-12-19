@@ -9,10 +9,13 @@ export default function SectionHeading({
   eyebrow,
   title,
   align = "left",
+  as: Tag = "h2",
 }: {
   eyebrow: string;
   title: string;
   align?: "left" | "center";
+  /** Sayfanın ana başlığıysa "h1". */
+  as?: "h1" | "h2";
 }) {
   return (
     <div className={`max-w-2xl ${align === "center" ? "mx-auto text-center" : ""}`}>
@@ -39,9 +42,9 @@ export default function SectionHeading({
           {eyebrow}
         </motion.span>
       </motion.span>
-      <h2 className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
+      <Tag className="mt-3 text-3xl sm:text-4xl font-bold tracking-tight">
         <RevealText text={title} delay={0.15} />
-      </h2>
+      </Tag>
     </div>
   );
 }

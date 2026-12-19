@@ -26,6 +26,7 @@ export default function ProjectsPage() {
             <SectionHeading
               eyebrow="Projeler"
               title="Hayata geçirdiğimiz işler"
+              as="h1"
             />
             <p className="mt-4 max-w-2xl text-sm text-ink-muted">
               Mimari proje, iç mekan tasarımı, akustik mühendislik ve anahtar

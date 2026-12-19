@@ -1,14 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/projects";
-import ProjectModal from "./ProjectModal";
 import SiteImage from "./SiteImage";
 
 export default function ProjectGrid({ projects }: { projects: Project[] }) {
-  const [active, setActive] = useState<Project | null>(null);
   // Touch devices have no hover, and iOS Safari only honours :active on
   // elements that carry a touch listener, so drive the press state ourselves.
   const [touched, setTouched] = useState<string | null>(null);
@@ -16,23 +15,24 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
   if (projects.length === 0) return null;
 
   return (
-    <>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {projects.map((project, i) => (
-          <motion.button
+          <motion.div
             key={project.id}
-            type="button"
-            onClick={() => setActive(project)}
-            onTouchStart={() => setTouched(project.id)}
-            onTouchEnd={() => setTouched(null)}
-            onTouchCancel={() => setTouched(null)}
             initial={{ opacity: 0, y: 60, clipPath: "inset(30% 0% 0% 0% round 24px)" }}
             whileInView={{ opacity: 1, y: 0, clipPath: "inset(0% 0% 0% 0% round 24px)" }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ duration: 0.9, delay: (i % 4) * 0.12, ease: [0.22, 1, 0.36, 1] }}
             whileHover={{ y: -8 }}
-            className="group relative flex h-full flex-col rounded-3xl glass overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="group relative h-full rounded-3xl glass overflow-hidden"
           >
+           <Link
+            href={`/projeler/${project.slug}`}
+            onTouchStart={() => setTouched(project.id)}
+            onTouchEnd={() => setTouched(null)}
+            onTouchCancel={() => setTouched(null)}
+            className="flex h-full flex-col rounded-3xl text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+           >
             {/* The card's own overflow clip is unreliable here: .glass adds a
                 backdrop-filter, and compositing can drop the parent's rounded
                 clip in Chrome/Edge, squaring off the image's top corners. So
@@ -85,11 +85,9 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
                 <span className="shrink-0">{project.year}</span>
               </div>
             </div>
-          </motion.button>
+           </Link>
+          </motion.div>
         ))}
-      </div>
-
-      <ProjectModal project={active} onClose={() => setActive(null)} />
-    </>
+    </div>
   );
 }
