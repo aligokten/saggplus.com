@@ -6,7 +6,7 @@ export const company = {
     "Sinem Ali Gökten Grup İnşaat Mimarlık Akustik Müh. San. Tic. Ltd. Şti.",
   tagline: "Hayallerin gerçeğe dönüştüğü yere hoşgeldiniz.",
   shortDescription:
-    "Mimarlık, iç mekan tasarımı, akustik mühendislik ve anahtar teslim inşaat hizmetlerini tek çatı altında sunan Ege Bölgesi merkezli tasarım & yapı ofisi.",
+    "Milas ve Bodrum'da mimarlık, iç mekan tasarımı, akustik mühendislik ve anahtar teslim inşaat hizmetlerini tek çatı altında sunan tasarım & yapı ofisi.",
   founded: "2020",
   city: "Milas, Muğla",
   address: "İsmetpaşa Mahallesi, Zafer Caddesi No:42/C-D, Milas / Muğla",

@@ -59,20 +59,21 @@ export default function Hero({
         className="relative z-10 mx-auto max-w-6xl w-full"
       >
         <div className="max-w-3xl">
-          <motion.p
+          {/* Sayfanın ana başlığı (h1) aranan kelimeleri taşır; büyük yazı markanın sloganıdır. */}
+          <motion.h1
             initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ duration: 0.8, ease: EASE }}
             className="inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs sm:text-sm font-medium text-ink-muted mb-6"
           >
-            <span className="relative flex h-1.5 w-1.5">
+            <span className="relative flex h-1.5 w-1.5 shrink-0">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
             </span>
-            SAGG İnşaat Mimarlık Akustik
-          </motion.p>
+            Milas ve Bodrum&apos;da mimarlık, akustik ve inşaat
+          </motion.h1>
 
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05]">
+          <p className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.05]">
             <RevealText mode="load" delay={0.25} stagger={0.08} text="Hayallerin" />{" "}
             <RevealText
               mode="load"
@@ -82,7 +83,7 @@ export default function Hero({
               wordClassName="bg-gradient-to-r from-accent via-[#ff8a5c] to-accent-3 bg-clip-text text-transparent"
             />{" "}
             <RevealText mode="load" delay={0.57} stagger={0.08} text="yere hoşgeldiniz." />
-          </h1>
+          </p>
 
           {/* Başlığın altında çizilen turuncu çizgi */}
           <motion.div
