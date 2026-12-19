@@ -21,6 +21,8 @@
 }
 
 html {
+  /* İki Manrope dosyası (bkz. layout.tsx) tek yazı tipi gibi kullanılır. */
+  --font-manrope: var(--font-manrope-latin), var(--font-manrope-ext);
   scroll-behavior: smooth;
 }
 

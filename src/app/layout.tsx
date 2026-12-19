@@ -1,13 +1,25 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { company } from "@/lib/content";
 import { SITE_TITLE, SITE_URL, localBusinessJsonLd } from "@/lib/seo";
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+// Manrope (SIL Open Font License) dosyaları depoda durur; derleme sırasında
+// Google Fonts'a bağlanmak gerekmez. Türkçe harflerin bir kısmı (ğ, ş, İ)
+// "latin-ext" dosyasındadır; tarayıcı ilk dosyada bulamadığı harfi ikinciden alır.
+const manropeLatin = localFont({
+  src: "./fonts/manrope-latin.woff2",
+  weight: "200 800",
+  variable: "--font-manrope-latin",
+  display: "swap",
+  adjustFontFallback: false,
+});
+const manropeLatinExt = localFont({
+  src: "./fonts/manrope-latin-ext.woff2",
+  weight: "200 800",
+  variable: "--font-manrope-ext",
+  display: "swap",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
@@ -40,7 +52,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr" className={`${manrope.variable} h-full antialiased`}>
+    <html lang="tr" className={`${manropeLatin.variable} ${manropeLatinExt.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <script
           type="application/ld+json"
