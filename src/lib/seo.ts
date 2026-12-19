@@ -29,7 +29,8 @@ export function localBusinessJsonLd() {
       latitude: company.mapCoords.lat,
       longitude: company.mapCoords.lng,
     },
-    areaServed: ["Milas", "Bodrum", "Muğla"],
+    // Mimarlık ve inşaat bölgede; akustik rapor ve dijital hizmetler Türkiye geneline online sunulur.
+    areaServed: ["Milas", "Bodrum", "Muğla", { "@type": "Country", name: "Türkiye" }],
     knowsAbout: [
       "Mimari proje",
       "İç mekan tasarımı",

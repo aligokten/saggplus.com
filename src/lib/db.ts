@@ -144,4 +144,11 @@ if (slugless.length > 0) {
   }
 }
 
+// Türkiye geneline online sunulan hizmetler. Sütun ilk eklendiğinde bilinen iki
+// hizmet işaretlenir; sonrası panelden yönetilir.
+if (!serviceColumns.includes("nationwide")) {
+  db.exec("ALTER TABLE services ADD COLUMN nationwide INTEGER NOT NULL DEFAULT 0");
+  db.exec("UPDATE services SET nationwide = 1 WHERE slug IN ('akustik-rapor', 'ui-ux-design')");
+}
+
 export default db;

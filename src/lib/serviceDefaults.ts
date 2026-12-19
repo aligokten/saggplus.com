@@ -50,7 +50,9 @@ C: Evet. Tasarımı teslim edip uygulamayı kendi ekibinizle yapabilir ya da uyg
 ${REGION_FAQ}`,
   },
   "akustik-rapor": {
-    detail: `Binaların Gürültüye Karşı Korunması Hakkında Yönetmelik kapsamında yapı ruhsatı aşamasında istenen akustik proje ve raporu hazırlıyoruz. Duvar, döşeme ve cephe kesitlerinin ses yalıtımını hesaplıyor, yönetmelik sınır değerlerini sağlamayan kesitler için çözüm öneriyoruz.
+    detail: `Binaların Gürültüye Karşı Korunması Hakkında Yönetmelik kapsamında yapı ruhsatı aşamasında istenen akustik proje ve raporu hazırlıyoruz. Hizmeti Türkiye'nin her yerine online olarak sunuyoruz: proje dosyalarınızı bize iletmeniz yeterli, ofisimize gelmeniz gerekmez.
+
+Duvar, döşeme ve cephe kesitlerinin ses yalıtımını hesaplıyor, yönetmelik sınır değerlerini sağlamayan kesitler için çözüm öneriyoruz.
 
 ## Neleri kapsar
 - Ruhsat dosyası için akustik proje ve rapor
@@ -60,17 +62,40 @@ ${REGION_FAQ}`,
 - Akustik konfor danışmanlığı
 
 ## Süreç nasıl ilerler
-- Mimari projeyi ve yapı kesitlerini inceleriz
+- Mimari projeyi ve yapı kesitlerini bize online iletirsiniz
 - Hesapları yapar, sonuçları yönetmelik sınır değerleriyle karşılaştırırız
 - Gerekli düzeltmeleri mimarla birlikte netleştiririz
-- Raporu ruhsat dosyasına eklenecek biçimde teslim ederiz`,
-    faq: `S: Akustik rapor için hangi belgeler gerekli?
+- Raporu ruhsat dosyasına eklenecek biçimde size iletiriz`,
+    faq: `S: Başka bir şehirdeyim, hizmet alabilir miyim?
+C: Evet. Akustik rapor hizmetini Türkiye geneline online veriyoruz. Proje dosyalarınızı e-posta ya da WhatsApp ile iletmeniz yeterli.
+
+S: Akustik rapor için hangi belgeler gerekli?
 C: Mimari proje (plan, kesit, görünüş) ile duvar ve döşeme katmanlarının bilgisi yeterli. Eksik bilgi olursa sizinle birlikte tamamlarız.
 
 S: Hesap sonuçları ölçüm yerine geçer mi?
-C: Hayır. Hesaplar tasarım aşamasındaki tahminlerdir; yapı tamamlandıktan sonra yapılan saha ölçümünün yerine geçmez.
+C: Hayır. Hesaplar tasarım aşamasındaki tahminlerdir; yapı tamamlandıktan sonra yapılan saha ölçümünün yerine geçmez.`,
+  },
+  "ui-ux-design": {
+    detail: `Web sitesi, mobil ve web uygulamaları için arayüz tasarlıyor ve geliştiriyoruz. Hizmeti Türkiye'nin her yerine online olarak sunuyoruz; görüşmeler ve teslimler uzaktan yürütülür.
 
-${REGION_FAQ}`,
+Ruhsat360, Tadilat Bodrum ve SAGG Akustik Hesap gibi kendi dijital ürünlerimizi de aynı ekiple tasarlayıp geliştirdik.
+
+## Neleri kapsar
+- UI/UX tasarımı: kullanıcı akışları, ekran tasarımları ve prototip
+- Kurumsal ve tanıtım amaçlı web sitesi tasarımı ve geliştirme
+- Web ve mobil uygulama geliştirme
+- Mevcut site ve uygulamalar için arayüz yenileme
+
+## Süreç nasıl ilerler
+- İhtiyaç görüşmesi: hedefi, kullanıcıyı ve kapsamı netleştiririz
+- Tasarım: ekranları ve prototipi birlikte değerlendiririz
+- Geliştirme: onaylanan tasarım çalışan ürüne dönüşür
+- Yayın ve teslim`,
+    faq: `S: Başka bir şehirdeyim, birlikte çalışabilir miyiz?
+C: Evet. Bu hizmeti Türkiye geneline online veriyoruz; görüşmeleri ve teslimleri uzaktan yürütüyoruz.
+
+S: Yalnızca tasarım ya da yalnızca geliştirme hizmeti alabilir miyim?
+C: Evet. İhtiyacınıza göre yalnızca tasarım, yalnızca geliştirme ya da ikisini birlikte üstlenebiliriz.`,
   },
   "anahtar-teslim-insaat": {
     detail: `Projelendirmeden teslimata kadar inşaat sürecinin tamamını tek elden yönetiyoruz. Tasarımı yapan ekip uygulamayı da takip ettiği için proje ile şantiye arasında kopukluk olmuyor.

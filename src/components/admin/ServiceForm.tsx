@@ -30,6 +30,7 @@ export default function ServiceForm({ service }: { service?: ServiceRecord }) {
       description: String(data.get("description") ?? ""),
       detail: String(data.get("detail") ?? ""),
       faq: String(data.get("faq") ?? ""),
+      nationwide: data.get("nationwide") === "on",
       published: data.get("published") === "on",
     };
 
@@ -127,6 +128,16 @@ export default function ServiceForm({ service }: { service?: ServiceRecord }) {
           })}
         </div>
       </div>
+
+      <label className="flex items-center gap-2.5 text-sm">
+        <input
+          type="checkbox"
+          name="nationwide"
+          defaultChecked={Boolean(service?.nationwide)}
+          className="h-4 w-4 rounded border-white/20 bg-white/5 accent-accent"
+        />
+        Türkiye geneline online sunulan hizmet
+      </label>
 
       <label className="flex items-center gap-2.5 text-sm">
         <input

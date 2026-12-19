@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Globe } from "lucide-react";
 import Footer from "@/components/Footer";
 import ProjectGrid from "@/components/ProjectGrid";
 import { company, phoneHref } from "@/lib/content";
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const service = findService(slug);
   if (!service) return { title: "Hizmet bulunamadı", robots: { index: false } };
 
-  const title = `${service.title} – Milas, Bodrum`;
+  const title = service.nationwide ? `${service.title} – Türkiye Geneli Online Hizmet` : `${service.title} – Milas, Bodrum`;
   const url = `/hizmetler/${service.slug}`;
   return {
     title,
@@ -63,7 +63,9 @@ export default async function ServicePage({ params }: Params) {
       url,
       ...(service.description ? { description: service.description } : {}),
       provider: { "@id": `${SITE_URL}/#organization` },
-      areaServed: ["Milas", "Bodrum", "Muğla"],
+      ...(service.nationwide
+        ? { areaServed: { "@type": "Country", name: "Türkiye" }, availableChannel: { "@type": "ServiceChannel", name: "Online" } }
+        : { areaServed: ["Milas", "Bodrum", "Muğla"] }),
     },
     {
       "@context": "https://schema.org",
@@ -109,10 +111,17 @@ export default async function ServicePage({ params }: Params) {
             </nav>
 
             <header className="mt-8 max-w-3xl">
-              <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-accent/20 to-accent-2/20 text-accent">
+              <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-accent/20 to-accent-2/20 text-accent">
                 <Icon size={28} strokeWidth={1.75} aria-hidden="true" />
               </span>
-              <h1 className="mt-6 text-3xl sm:text-5xl font-bold tracking-tight leading-tight">{service.title}</h1>
+              {Boolean(service.nationwide) && (
+                <p className="mt-6 flex w-fit items-center gap-2 rounded-full glass px-3 py-1 text-xs font-medium text-accent">
+                  <Globe size={14} aria-hidden="true" /> Türkiye geneli · Online hizmet
+                </p>
+              )}
+              <h1 className={`${service.nationwide ? "mt-4" : "mt-6"} text-3xl sm:text-5xl font-bold tracking-tight leading-tight`}>
+                {service.title}
+              </h1>
               {service.description && (
                 <p className="mt-4 text-base sm:text-lg text-ink-muted">{service.description}</p>
               )}

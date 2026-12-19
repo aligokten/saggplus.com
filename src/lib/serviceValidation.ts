@@ -21,6 +21,7 @@ export function validateServiceInput(
       description: typeof b.description === "string" ? b.description.trim() : "",
       detail: typeof b.detail === "string" ? b.detail.trim().slice(0, 20000) : "",
       faq: typeof b.faq === "string" ? b.faq.trim().slice(0, 20000) : "",
+      nationwide: b.nationwide === true,
       published: b.published !== false,
     },
   };
