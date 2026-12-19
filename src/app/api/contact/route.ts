@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { FORM_LIMIT_MESSAGE, formLimitExceeded } from "@/lib/rateLimit";
 import { createContactSubmission } from "@/lib/contact";
 import { sendPhoneNotification } from "@/lib/notify";
 
@@ -19,6 +20,10 @@ export async function POST(req: NextRequest) {
   // Honeypot: bots fill every field including hidden ones. Pretend success.
   if (website) {
     return NextResponse.json({ ok: true });
+  }
+
+  if (formLimitExceeded(req, "iletisim")) {
+    return NextResponse.json({ error: FORM_LIMIT_MESSAGE }, { status: 429 });
   }
 
   if (!name?.trim() || !email?.trim() || !message?.trim()) {

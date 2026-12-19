@@ -32,7 +32,9 @@ function LoginForm() {
       return;
     }
 
-    router.push(searchParams.get("next") || "/admin");
+    // Yalnızca panel içi adreslere yönlendir (dış siteye yönlendirme engeli).
+    const next = searchParams.get("next") ?? "";
+    router.push(/^\/admin(\/[\w\-/]*)?$/.test(next) ? next : "/admin");
     router.refresh();
   }
 

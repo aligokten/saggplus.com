@@ -96,9 +96,6 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} {company.legalName}. Tüm hakları
             saklıdır.
           </p>
-          <a href="/admin/login" className="hover:text-ink-muted/80 transition-colors">
-            Yönetim Paneli
-          </a>
         </div>
       </div>
     </footer>

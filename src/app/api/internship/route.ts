@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { FORM_LIMIT_MESSAGE, formLimitExceeded } from "@/lib/rateLimit";
 import { createInternshipApplication } from "@/lib/internship";
 import { createContactSubmission } from "@/lib/contact";
 import { sendPhoneNotification } from "@/lib/notify";
@@ -10,6 +11,10 @@ export async function POST(req: NextRequest) {
 
   if (!body) {
     return NextResponse.json({ error: "Geçersiz istek." }, { status: 400 });
+  }
+
+  if (formLimitExceeded(req, "staj")) {
+    return NextResponse.json({ error: FORM_LIMIT_MESSAGE }, { status: 429 });
   }
 
   const {
