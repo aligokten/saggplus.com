@@ -13,9 +13,9 @@ export const company = {
   email: "info@saggplus.com",
   phone: "0541 348 88 33",
   instagram: "https://www.instagram.com/sagg.insaat/",
-  // Approximate coordinates for Milas, Muğla city center — update with the exact
-  // office coordinates if you have them (e.g. from Google Maps "share location").
-  mapCoords: { lat: 37.3164, lng: 27.7839 },
+  // Ofis binasının tam konumu (Google Haritalar'dan alındı). Harita ve yol tarifi
+  // bu noktayı kullanır; açık adresle aranınca Google iğneyi yanlış binaya koyuyordu.
+  mapCoords: { lat: 37.308022, lng: 27.778489 },
 };
 
 /** Türkiye numarasını uluslararası biçime çevirir: "0541 348 88 33" → "905413488833". */
@@ -34,15 +34,14 @@ export function whatsappUrl(message = "Merhaba, web sitenizden yazıyorum."): st
   return `https://wa.me/${internationalDigits(company.phone)}?text=${encodeURIComponent(message)}`;
 }
 
-// Harita, yaklaşık koordinat yerine açık adresle aranır; Google ofisi adresten bulur.
-const mapQuery = encodeURIComponent(`${company.name}, ${company.address}`);
+const mapPoint = `${company.mapCoords.lat},${company.mapCoords.lng}`;
 
 export function mapEmbedUrl(): string {
-  return `https://www.google.com/maps?q=${mapQuery}&hl=tr&z=16&output=embed`;
+  return `https://www.google.com/maps?q=${mapPoint}&hl=tr&z=17&output=embed`;
 }
 
 export function directionsUrl(): string {
-  return `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
+  return `https://www.google.com/maps/dir/?api=1&destination=${mapPoint}`;
 }
 
 export const about = {
