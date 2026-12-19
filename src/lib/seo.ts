@@ -1,4 +1,4 @@
-import { company } from "./content";
+import { company, phoneHref } from "./content";
 
 /** Tek kanonik alan adı. www'suz adres Nginx'te buna 301 ile yönlendirilmeli. */
 export const SITE_URL = "https://www.saggplus.com";
@@ -16,7 +16,7 @@ export function localBusinessJsonLd() {
     description: company.shortDescription,
     foundingDate: company.founded,
     email: company.email,
-    telephone: company.phone,
+    telephone: phoneHref().replace("tel:", ""),
     address: {
       "@type": "PostalAddress",
       streetAddress: "İsmetpaşa Mahallesi, Zafer Caddesi No:42/C-D",

@@ -1,5 +1,5 @@
 import { Mail, MapPin, Phone, ExternalLink } from "lucide-react";
-import { company, ventures, nav } from "@/lib/content";
+import { company, phoneHref, ventures, nav } from "@/lib/content";
 import FooterMap from "./FooterMap";
 import InstagramIcon from "./icons/InstagramIcon";
 import LogoLink from "./LogoLink";
@@ -27,7 +27,7 @@ export default function Footer() {
                 <Mail size={16} className="text-accent" /> {company.email}
               </a>
               <a
-                href={`tel:${company.phone.replace(/\s+/g, "")}`}
+                href={phoneHref()}
                 className="flex items-center gap-2 hover:text-accent transition-colors"
               >
                 <Phone size={16} className="text-accent" /> {company.phone}

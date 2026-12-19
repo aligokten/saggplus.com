@@ -3,9 +3,11 @@
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Mail, MapPin, Phone, Send, CheckCircle2 } from "lucide-react";
-import { company } from "@/lib/content";
+import { company, directionsUrl, phoneHref, whatsappUrl } from "@/lib/content";
 import SectionHeading from "./SectionHeading";
 import InstagramIcon from "./icons/InstagramIcon";
+import WhatsAppIcon from "./icons/WhatsAppIcon";
+import OfficeMap from "./OfficeMap";
 
 type Status = "idle" | "loading" | "success" | "error";
 
@@ -75,17 +77,32 @@ export default function Contact() {
             </a>
 
             <a
-              href={`tel:${company.phone.replace(/\s+/g, "")}`}
+              href={phoneHref()}
               className="flex items-start gap-3 text-sm hover:text-accent transition-colors"
             >
               <Phone size={18} className="mt-0.5 shrink-0 text-accent" />
               {company.phone}
             </a>
 
-            <div className="flex items-start gap-3 text-sm">
+            <a
+              href={whatsappUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-3 text-sm hover:text-accent transition-colors"
+            >
+              <WhatsAppIcon size={18} className="mt-0.5 shrink-0 text-accent" />
+              WhatsApp&apos;tan yazın
+            </a>
+
+            <a
+              href={directionsUrl()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-3 text-sm hover:text-accent transition-colors"
+            >
               <MapPin size={18} className="mt-0.5 shrink-0 text-accent" />
               {company.address}
-            </div>
+            </a>
 
             <a
               href={company.instagram}
@@ -107,9 +124,9 @@ export default function Contact() {
             className="lg:col-span-3 glass rounded-3xl p-8"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <Field label="Ad Soyad" name="name" required />
-              <Field label="E-posta" name="email" type="email" required />
-              <Field label="Telefon" name="phone" />
+              <Field label="Ad Soyad" name="name" autoComplete="name" required />
+              <Field label="E-posta" name="email" type="email" autoComplete="email" required />
+              <Field label="Telefon" name="phone" type="tel" autoComplete="tel" />
               <Field label="Konu" name="subject" placeholder="Ör. Mimari proje talebi" />
             </div>
 
@@ -163,6 +180,16 @@ export default function Contact() {
             )}
           </motion.form>
         </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="mt-6"
+        >
+          <OfficeMap />
+        </motion.div>
       </div>
     </section>
   );
@@ -174,18 +201,21 @@ function Field({
   type = "text",
   required,
   placeholder,
+  autoComplete,
 }: {
   label: string;
   name: string;
   type?: string;
   required?: boolean;
   placeholder?: string;
+  autoComplete?: string;
 }) {
   return (
     <label className="block text-xs font-medium text-ink-muted">
       {label}
       <input
         type={type}
+        autoComplete={autoComplete}
         name={name}
         required={required}
         placeholder={placeholder}

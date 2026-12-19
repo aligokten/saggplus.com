@@ -18,6 +18,33 @@ export const company = {
   mapCoords: { lat: 37.3164, lng: 27.7839 },
 };
 
+/** Türkiye numarasını uluslararası biçime çevirir: "0541 348 88 33" → "905413488833". */
+function internationalDigits(phone: string): string {
+  const digits = phone.replace(/\D/g, "");
+  return digits.startsWith("0") ? `9${digits}` : digits;
+}
+
+/** Telefonda aramayı açan bağlantı (yurt dışından da çalışır). */
+export function phoneHref(): string {
+  return `tel:+${internationalDigits(company.phone)}`;
+}
+
+/** WhatsApp sohbetini hazır bir selamlama ile açar. */
+export function whatsappUrl(message = "Merhaba, web sitenizden yazıyorum."): string {
+  return `https://wa.me/${internationalDigits(company.phone)}?text=${encodeURIComponent(message)}`;
+}
+
+// Harita, yaklaşık koordinat yerine açık adresle aranır; Google ofisi adresten bulur.
+const mapQuery = encodeURIComponent(`${company.name}, ${company.address}`);
+
+export function mapEmbedUrl(): string {
+  return `https://www.google.com/maps?q=${mapQuery}&hl=tr&z=16&output=embed`;
+}
+
+export function directionsUrl(): string {
+  return `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`;
+}
+
 export const about = {
   intro: `SAGG+, 2020 yılından bu yana Mimar Ali Gökten ve Mimar H. Sinem Helvacıoğlu Gökten
 ortaklığında Milas merkezli olarak Milas ve Bodrum bölgesinde hizmet veren bir mimarlık,

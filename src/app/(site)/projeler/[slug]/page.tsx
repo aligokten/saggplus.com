@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Calendar, MapPin } from "lucide-react";
 import Footer from "@/components/Footer";
 import ProjectGallery from "@/components/ProjectGallery";
 import ProjectGrid from "@/components/ProjectGrid";
-import { company } from "@/lib/content";
+import { company, phoneHref } from "@/lib/content";
 import { getProjectBySlug, listRelatedProjects, type Project } from "@/lib/projects";
 import { SITE_URL } from "@/lib/seo";
 
@@ -160,7 +160,7 @@ export default async function ProjectPage({ params }: Params) {
                   Teklif Al <ArrowRight size={16} aria-hidden="true" />
                 </Link>
                 <a
-                  href={`tel:${company.phone.replace(/\s+/g, "")}`}
+                  href={phoneHref()}
                   className="mt-3 inline-flex w-full items-center justify-center rounded-full glass px-5 py-3 text-sm font-semibold text-ink hover:bg-white/10 transition-colors"
                 >
                   {company.phone}
