@@ -1,5 +1,6 @@
 "use client";
 
+import KvkkConsent from "@/components/KvkkConsent";
 import { useEffect, useState, type FormEvent } from "react";
 import { CheckCircle2, Send } from "lucide-react";
 
@@ -41,6 +42,7 @@ export default function AkustikRequestForm() {
       type,
       payment: String(data.get("payment") ?? ""),
       note: String(data.get("note") ?? ""),
+      kvkk: data.get("kvkk") === "on",
       website: String(data.get("website") ?? ""), // honeypot
     };
 
@@ -183,6 +185,8 @@ export default function AkustikRequestForm() {
         aria-hidden="true"
         className="absolute left-[-9999px] h-0 w-0 opacity-0"
       />
+
+      <KvkkConsent />
 
       {status === "error" && <p className="text-sm text-red-400">{errorMsg}</p>}
 

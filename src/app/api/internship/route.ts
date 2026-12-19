@@ -13,6 +13,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Geçersiz istek." }, { status: 400 });
   }
 
+  if ((body as { kvkk?: unknown }).kvkk !== true) {
+    return NextResponse.json({ error: "Lütfen KVKK Aydınlatma Metni onay kutusunu işaretleyin." }, { status: 400 });
+  }
+
   if (formLimitExceeded(req, "staj")) {
     return NextResponse.json({ error: FORM_LIMIT_MESSAGE }, { status: 429 });
   }

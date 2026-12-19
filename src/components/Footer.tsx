@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Mail, MapPin, Phone, ExternalLink } from "lucide-react";
 import { company, phoneHref, ventures, nav } from "@/lib/content";
 import FooterMap from "./FooterMap";
@@ -96,6 +97,9 @@ export default function Footer() {
             &copy; {new Date().getFullYear()} {company.legalName}. Tüm hakları
             saklıdır.
           </p>
+          <Link href="/kvkk" className="hover:text-ink transition-colors">
+            KVKK Aydınlatma Metni
+          </Link>
         </div>
       </div>
     </footer>

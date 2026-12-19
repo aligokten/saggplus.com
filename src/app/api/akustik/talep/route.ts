@@ -30,6 +30,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
+  if ((body as { kvkk?: unknown }).kvkk !== true) {
+    return NextResponse.json({ error: "Lütfen KVKK Aydınlatma Metni onay kutusunu işaretleyin." }, { status: 400 });
+  }
+
   if (formLimitExceeded(req, "akustik-talep")) {
     return NextResponse.json({ error: FORM_LIMIT_MESSAGE }, { status: 429 });
   }

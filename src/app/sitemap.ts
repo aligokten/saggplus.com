@@ -35,6 +35,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     ...services,
+    { url: `${SITE_URL}/kvkk`, changeFrequency: "yearly" as const, priority: 0.2 },
     ...projects,
   ];
 }

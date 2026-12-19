@@ -1,5 +1,6 @@
 "use client";
 
+import KvkkConsent from "@/components/KvkkConsent";
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
 import { Mail, MapPin, Phone, Send, CheckCircle2 } from "lucide-react";
@@ -27,6 +28,7 @@ export default function Contact() {
       email: String(data.get("email") ?? ""),
       phone: String(data.get("phone") ?? ""),
       message: String(data.get("message") ?? ""),
+      kvkk: data.get("kvkk") === "on",
       website: String(data.get("website") ?? ""), // honeypot
     };
 
@@ -150,6 +152,8 @@ export default function Contact() {
               className="hidden"
               aria-hidden="true"
             />
+
+            <KvkkConsent className="mt-5" />
 
             <button
               type="submit"
