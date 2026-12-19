@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
 import type { ServiceRecord } from "@/lib/services";
 import { SERVICE_ICONS } from "@/lib/serviceIcons";
 import SectionHeading from "./SectionHeading";
@@ -59,6 +61,14 @@ export default function Services({ services }: { services: ServiceRecord[] }) {
                 <p className="relative mt-2 text-sm leading-relaxed text-ink-muted">
                   {service.description}
                 </p>
+                {/* Bağlantı kartın tamamını kaplar; kartın her yerine tıklanabilir. */}
+                <Link
+                  href={`/hizmetler/${service.slug}`}
+                  className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink after:absolute after:inset-0 after:rounded-3xl focus:outline-none focus-visible:after:ring-2 focus-visible:after:ring-accent"
+                >
+                  Detaylı bilgi
+                  <ArrowRight size={15} aria-hidden="true" className="text-accent transition-transform group-hover:translate-x-1" />
+                </Link>
               </TiltCard>
             );
           })}

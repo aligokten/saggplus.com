@@ -4,11 +4,14 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { X } from "lucide-react";
 import type { ServiceRecord } from "@/lib/services";
+import { serviceDraft } from "@/lib/serviceDefaults";
 import { SERVICE_ICONS, SERVICE_ICON_KEYS, DEFAULT_SERVICE_ICON } from "@/lib/serviceIcons";
 
 export default function ServiceForm({ service }: { service?: ServiceRecord }) {
   const router = useRouter();
   const isEdit = Boolean(service);
+  // Metin girilmemiş hizmette hazır taslak gösterilir; kaydedince hizmetin kendi metni olur.
+  const draft = serviceDraft(service?.slug ?? "");
 
   const [icon, setIcon] = useState(service?.icon ?? DEFAULT_SERVICE_ICON);
   const [saving, setSaving] = useState(false);
@@ -25,6 +28,8 @@ export default function ServiceForm({ service }: { service?: ServiceRecord }) {
       icon,
       title: String(data.get("title") ?? ""),
       description: String(data.get("description") ?? ""),
+      detail: String(data.get("detail") ?? ""),
+      faq: String(data.get("faq") ?? ""),
       published: data.get("published") === "on",
     };
 
@@ -68,6 +73,34 @@ export default function ServiceForm({ service }: { service?: ServiceRecord }) {
           rows={3}
           className="mt-2 w-full rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent"
         />
+      </label>
+
+      <label className="block text-xs font-medium text-ink-muted">
+        Sayfa metni (hizmetin kendi sayfasında görünür)
+        <textarea
+          name="detail"
+          defaultValue={service?.detail || draft.detail}
+          rows={14}
+          className="mt-2 w-full rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-ink focus:outline-none focus:ring-2 focus:ring-accent"
+        />
+        <span className="mt-2 block font-normal leading-relaxed">
+          Ara başlık için satırı <code>## </code> ile, madde için <code>- </code> ile başlatın.
+          Paragrafları boş satırla ayırın.
+        </span>
+      </label>
+
+      <label className="block text-xs font-medium text-ink-muted">
+        Sık sorulan sorular
+        <textarea
+          name="faq"
+          defaultValue={service?.faq || draft.faq}
+          rows={8}
+          placeholder={"S: Soru buraya\nC: Cevap buraya"}
+          className="mt-2 w-full rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:outline-none focus:ring-2 focus:ring-accent"
+        />
+        <span className="mt-2 block font-normal leading-relaxed">
+          Her soru <code>S:</code>, cevabı <code>C:</code> ile başlar.
+        </span>
       </label>
 
       <div>

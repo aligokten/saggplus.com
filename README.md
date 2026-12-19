@@ -7,6 +7,9 @@ Next.js ile geliştirilmiş kurumsal web sitesi. Proje yönetimi için bir admin
 
 - **Anasayfa**: Hero, Hizmetlerimiz, Projeler, Hakkımızda, İletişim bölümleri, dinamik
   koyu gradient arkaplan.
+- **Hizmetler** — her hizmetin kendi sayfası (`/hizmetler/<hizmet-adi>`) vardır: açıklama, kapsam,
+  süreç, sık sorulan sorular ve o kategorideki projeler. Metinler panelden (Hizmetler → düzenle)
+  yazılır; boş bırakılan hizmette `src/lib/serviceDefaults.ts` içindeki taslak gösterilir.
 - **Projeler** — kartlara tıklanınca projenin kendi sayfası (`/projeler/<proje-adi>`) açılır:
   görsel galerisi, açıklama, teklif çağrısı ve diğer projeler. Sayfalar site haritasına otomatik eklenir.
 - **İletişim formu**: Gönderilen mesajlar veritabanına kaydedilir ve `/admin/messages`

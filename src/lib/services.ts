@@ -1,11 +1,18 @@
 import { nanoid } from "nanoid";
 import db from "./db";
+import { slugify } from "./slug";
 
 export type ServiceRecord = {
   id: string;
   icon: string;
   title: string;
   description: string;
+  /** Adres: /hizmetler/<slug>. Başlıktan üretilir, başlık değişince değişmez. */
+  slug: string;
+  /** Hizmet sayfasındaki uzun metin (bkz. serviceText.ts biçimi). Boşsa hazır taslak kullanılır. */
+  detail: string;
+  /** Sık sorulan sorular: "S: ..." ve "C: ..." satırları. */
+  faq: string;
   sort_order: number;
   published: number;
   created_at: string;
@@ -25,10 +32,24 @@ export function getService(id: string): ServiceRecord | null {
   return (row as ServiceRecord) ?? null;
 }
 
+export function getServiceBySlug(slug: string): ServiceRecord | null {
+  const row = db.prepare("SELECT * FROM services WHERE slug = ?").get(slug);
+  return (row as ServiceRecord) ?? null;
+}
+
+function uniqueServiceSlug(title: string): string {
+  const base = slugify(title) || "hizmet";
+  let slug = base;
+  for (let n = 2; getServiceBySlug(slug); n++) slug = `${base}-${n}`;
+  return slug;
+}
+
 export type ServiceInput = {
   icon: string;
   title: string;
   description: string;
+  detail: string;
+  faq: string;
   published: boolean;
 };
 
@@ -40,13 +61,16 @@ export function createService(input: ServiceInput): ServiceRecord {
   const sortOrder = (maxOrder.m ?? -1) + 1;
 
   db.prepare(
-    `INSERT INTO services (id, icon, title, description, sort_order, published)
-     VALUES (@id, @icon, @title, @description, @sort_order, @published)`
+    `INSERT INTO services (id, icon, title, description, slug, detail, faq, sort_order, published)
+     VALUES (@id, @icon, @title, @description, @slug, @detail, @faq, @sort_order, @published)`
   ).run({
     id,
     icon: input.icon,
     title: input.title,
     description: input.description,
+    slug: uniqueServiceSlug(input.title),
+    detail: input.detail,
+    faq: input.faq,
     sort_order: sortOrder,
     published: input.published ? 1 : 0,
   });
@@ -59,13 +83,16 @@ export function updateService(id: string, input: ServiceInput): ServiceRecord | 
   if (!existing) return null;
 
   db.prepare(
-    `UPDATE services SET icon = @icon, title = @title, description = @description, published = @published
+    `UPDATE services SET icon = @icon, title = @title, description = @description,
+       detail = @detail, faq = @faq, published = @published
      WHERE id = @id`
   ).run({
     id,
     icon: input.icon,
     title: input.title,
     description: input.description,
+    detail: input.detail,
+    faq: input.faq,
     published: input.published ? 1 : 0,
   });
 

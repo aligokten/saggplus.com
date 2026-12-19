@@ -1,5 +1,6 @@
 import { nanoid } from "nanoid";
 import db from "./db";
+import { slugify } from "./slug";
 
 export type Project = {
   id: string;
@@ -85,22 +86,6 @@ export function listRelatedProjects(project: Project, count = 3): Project[] {
     )
     .all(project.id, project.category, count) as ProjectRow[];
   return rows.map(rowToProject);
-}
-
-function slugify(title: string): string {
-  const map: Record<string, string> = {
-    ç: "c", Ç: "c", ğ: "g", Ğ: "g", ı: "i", İ: "i",
-    ö: "o", Ö: "o", ş: "s", Ş: "s", ü: "u", Ü: "u",
-  };
-  return title
-    .split("")
-    .map((ch) => map[ch] ?? ch)
-    .join("")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
 }
 
 export function uniqueSlug(title: string, ignoreId?: string): string {

@@ -1,6 +1,7 @@
 import Database from "better-sqlite3";
 import path from "node:path";
 import fs from "node:fs";
+import { slugify } from "./slug";
 
 const dataDir = path.join(process.cwd(), "data");
 if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
@@ -114,6 +115,33 @@ if (!internshipColumns.some((c) => c.name === "status")) {
   db.exec(
     "ALTER TABLE internship_applications ADD COLUMN status TEXT NOT NULL DEFAULT 'beklemede'"
   );
+}
+
+// Hizmet sayfaları (/hizmetler/<slug>) için sonradan eklenen sütunlar.
+const serviceColumns = (db.prepare("PRAGMA table_info(services)").all() as { name: string }[]).map(
+  (c) => c.name
+);
+if (!serviceColumns.includes("slug")) db.exec("ALTER TABLE services ADD COLUMN slug TEXT NOT NULL DEFAULT ''");
+if (!serviceColumns.includes("detail")) db.exec("ALTER TABLE services ADD COLUMN detail TEXT NOT NULL DEFAULT ''");
+if (!serviceColumns.includes("faq")) db.exec("ALTER TABLE services ADD COLUMN faq TEXT NOT NULL DEFAULT ''");
+
+// Adresi olmayan hizmetlere başlıktan bir kez adres üretilir.
+const slugless = db.prepare("SELECT id, title FROM services WHERE slug = ''").all() as {
+  id: string;
+  title: string;
+}[];
+if (slugless.length > 0) {
+  const taken = new Set(
+    (db.prepare("SELECT slug FROM services WHERE slug != ''").all() as { slug: string }[]).map((r) => r.slug)
+  );
+  const setSlug = db.prepare("UPDATE services SET slug = ? WHERE id = ?");
+  for (const row of slugless) {
+    const base = slugify(row.title) || "hizmet";
+    let slug = base;
+    for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+    taken.add(slug);
+    setSlug.run(slug, row.id);
+  }
 }
 
 export default db;

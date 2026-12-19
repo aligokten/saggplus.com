@@ -19,6 +19,8 @@ export function validateServiceInput(
       icon,
       title: b.title.trim(),
       description: typeof b.description === "string" ? b.description.trim() : "",
+      detail: typeof b.detail === "string" ? b.detail.trim().slice(0, 20000) : "",
+      faq: typeof b.faq === "string" ? b.faq.trim().slice(0, 20000) : "",
       published: b.published !== false,
     },
   };
