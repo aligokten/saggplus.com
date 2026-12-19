@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Globe } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { ServiceRecord } from "@/lib/services";
 import { SERVICE_ICONS } from "@/lib/serviceIcons";
 import SectionHeading from "./SectionHeading";
@@ -61,11 +61,6 @@ export default function Services({ services }: { services: ServiceRecord[] }) {
                 <p className="relative mt-2 text-sm leading-relaxed text-ink-muted">
                   {service.description}
                 </p>
-                {Boolean(service.nationwide) && (
-                  <p className="relative mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-accent">
-                    <Globe size={13} aria-hidden="true" /> Türkiye geneli · Online
-                  </p>
-                )}
                 {/* Bağlantı kartın tamamını kaplar; kartın her yerine tıklanabilir. */}
                 <Link
                   href={`/hizmetler/${service.slug}`}
