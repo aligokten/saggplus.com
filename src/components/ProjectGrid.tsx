@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/projects";
 import ProjectModal from "./ProjectModal";
+import SiteImage from "./SiteImage";
 
 export default function ProjectGrid({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState<Project | null>(null);
@@ -45,10 +46,11 @@ export default function ProjectGrid({ projects }: { projects: Project[] }) {
                   transition={{ duration: 1.4, delay: (i % 4) * 0.12, ease: [0.22, 1, 0.36, 1] }}
                   className="h-full w-full"
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <SiteImage
                     src={project.images[0]}
                     alt={project.title}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    maxWidth={960}
                     className={`block h-full w-full object-cover object-center transition-[transform,filter] duration-700 group-hover:grayscale-0 group-hover:scale-110 ${
                       touched === project.id ? "grayscale-0" : "grayscale"
                     }`}

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import type { Project } from "@/lib/projects";
+import { variantSrcSet, variantUrl } from "@/lib/imageVariants";
 
 export default function ProjectModal({
   project,
@@ -78,7 +79,10 @@ export default function ProjectModal({
                 {images.length > 0 ? (
                   <motion.img
                     key={index}
-                    src={images[index]}
+                    src={variantUrl(images[index], 960)}
+                    srcSet={variantSrcSet(images[index], 1920)}
+                    sizes="(min-width: 896px) 896px, 100vw"
+                    decoding="async"
                     alt={`${project.title} görsel ${index + 1}`}
                     initial={{ opacity: 0, scale: 1.03 }}
                     animate={{ opacity: 1, scale: 1 }}

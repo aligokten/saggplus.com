@@ -68,6 +68,11 @@ proje görselleri ise `public/uploads/` klasöründe tutulur. Bu klasörlerin
 örn. Vercel) barındırmada bu dosyalar her deploy'da sıfırlanır ve bu kurulum
 biçimiyle uyumlu değildir.
 
+Görseller ziyaretçiye orijinal hâliyle gönderilmez: `/gorsel/<genişlik>/<yol>` adresi
+(`src/app/gorsel`) dosyayı istenen genişliğe küçültüp WebP olarak sunar ve sonucu
+`data/gorsel-cache/` klasöründe saklar. Orijinal dosyalara dokunulmaz; önbellek klasörü
+silinirse ilk istekte yeniden oluşur. Sayfalarda bunun için `SiteImage` bileşeni kullanılır.
+
 ## Admin Paneli
 
 - Giriş: `/admin/login` — `.env` içindeki `ADMIN_USERNAME` / `ADMIN_PASSWORD` ile giriş yapılır.

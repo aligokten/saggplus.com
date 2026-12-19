@@ -6,6 +6,7 @@ import { about, company } from "@/lib/content";
 import type { TeamMemberRecord } from "@/lib/team";
 import SectionHeading from "./SectionHeading";
 import Counter from "./motion/Counter";
+import SiteImage from "./SiteImage";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -140,10 +141,11 @@ export default function About({
                 className="glass rounded-3xl p-6 text-center"
               >
                 {member.photo ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
+                  <SiteImage
                     src={member.photo}
                     alt={member.name}
+                    sizes="80px"
+                    maxWidth={192}
                     className="mx-auto h-20 w-20 rounded-full object-cover"
                   />
                 ) : (

@@ -5,6 +5,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { company } from "@/lib/content";
 import NavLink from "./NavLink";
 import RevealText from "./motion/RevealText";
+import SiteImage from "./SiteImage";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -48,8 +49,7 @@ export default function Hero({
             transition={{ duration: 2.4, ease: EASE }}
             className="h-full w-full"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={heroImage} alt="" className="h-full w-full object-cover" />
+            <SiteImage src={heroImage} alt="" sizes="100vw" maxWidth={1280} priority className="h-full w-full object-cover" />
           </motion.div>
         </motion.div>
       </motion.div>
@@ -88,14 +88,14 @@ export default function Hero({
           <motion.div
             initial={{ scaleX: 0 }}
             animate={{ scaleX: 1 }}
-            transition={{ duration: 1.1, delay: 1.0, ease: EASE }}
+            transition={{ duration: 1.1, delay: 0.7, ease: EASE }}
             className="mt-6 h-[2px] w-32 origin-left bg-gradient-to-r from-accent to-transparent"
           />
 
           <motion.p
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.1, ease: EASE }}
+            transition={{ duration: 0.6, delay: 0.5, ease: EASE }}
             className="mt-6 max-w-2xl text-base sm:text-lg text-ink-muted"
           >
             {company.shortDescription}
@@ -104,7 +104,7 @@ export default function Hero({
           <motion.div
             initial="hidden"
             animate="shown"
-            transition={{ staggerChildren: 0.12, delayChildren: 1.3 }}
+            transition={{ staggerChildren: 0.12, delayChildren: 0.8 }}
             className="mt-10 flex flex-wrap items-center gap-4"
           >
             <motion.div
