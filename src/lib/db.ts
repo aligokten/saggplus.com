@@ -152,3 +152,11 @@ if (!serviceColumns.includes("nationwide")) {
 }
 
 export default db;
+
+// Google Analytics ölçüm kimliği (yönetim panelinden girilir).
+const settingsColumns = (db.prepare("PRAGMA table_info(site_settings)").all() as { name: string }[]).map(
+  (c) => c.name
+);
+if (!settingsColumns.includes("ga_id")) {
+  db.exec("ALTER TABLE site_settings ADD COLUMN ga_id TEXT NOT NULL DEFAULT ''");
+}

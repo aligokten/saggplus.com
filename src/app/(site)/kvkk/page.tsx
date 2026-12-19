@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import CookiePrefsButton from "@/components/CookiePrefsButton";
 import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import { company, phoneHref } from "@/lib/content";
@@ -83,7 +84,8 @@ const SECTIONS: Section[] = [
   {
     title: "7. Çerezler",
     paragraphs: [
-      "Web sitemizde reklam veya izleme çerezi kullanılmamaktadır. Yalnızca SAGG Akustik Hesap paneline ve yönetim paneline giriş yapan kullanıcıların oturumunu sürdürmek için zorunlu oturum çerezi kullanılır.",
+      "Web sitemizde reklam çerezi kullanılmamaktadır. SAGG Akustik Hesap paneline ve yönetim paneline giriş yapan kullanıcıların oturumunu sürdürmek için zorunlu oturum çerezi kullanılır.",
+      "Ziyaret istatistiklerini ölçmek için Google Analytics kullanılabilir. Bu hizmetin analitik çerezleri yalnızca sitede çıkan pencerede açık rıza vermeniz (\"Kabul et\") hâlinde yerleştirilir; reddetmeniz siteyi kullanmanıza engel olmaz. Kabul etmeniz hâlinde hangi sayfaları ziyaret ettiğiniz, yaklaşık konumunuz ve cihaz bilgileriniz Google'a aktarılır ve yurt dışındaki sunucularda işlenebilir. Tercihinizi bu sayfanın sonundaki düğmeyle dilediğiniz zaman sıfırlayabilirsiniz.",
       "İletişim bölümündeki haritayı açmanız hâlinde harita Google Maps üzerinden yüklenir ve Google kendi çerezlerini kullanabilir.",
     ],
   },
@@ -164,6 +166,15 @@ export default function KvkkPage() {
                   veya süresinde cevap verilmemesi hâlinde Kişisel Verileri Koruma Kurulu&apos;na şikâyette
                   bulunma hakkınız vardır.
                 </p>
+              </section>
+
+              <section>
+                <h2 className="text-lg font-semibold text-ink">Çerez tercihi</h2>
+                <p className="mt-3 text-sm leading-relaxed text-ink-muted">
+                  Analitik çerezlerine verdiğiniz onayı ya da reddi buradan sıfırlayabilirsiniz; tercih
+                  size yeniden sorulur.
+                </p>
+                <CookiePrefsButton />
               </section>
             </div>
           </div>

@@ -50,6 +50,7 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
       hero_image: heroImage,
       announcement_enabled: announcementEnabled,
       announcement_text: String(data.get("announcement_text") ?? ""),
+      ga_id: String(data.get("ga_id") ?? ""),
     };
 
     try {
@@ -124,6 +125,25 @@ export default function SettingsForm({ settings }: { settings: SiteSettings }) {
             name="announcement_text"
             defaultValue={settings.announcement_text}
             placeholder="Ör. 29 Ekim Cumhuriyet Bayramımız kutlu olsun!"
+            className="mt-2 w-full rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:outline-none focus:ring-2 focus:ring-accent"
+          />
+        </label>
+      </div>
+
+      <div className="border-t border-white/10 pt-8">
+        <h2 className="text-lg font-semibold">Google Analytics</h2>
+        <p className="mt-1 text-sm text-ink-muted">
+          Ziyaretçi istatistikleri için Google Analytics ölçüm kimliğinizi girin. Kimlik girilince
+          ziyaretçilere çerez onayı sorulur; ölçüm yalnızca kabul edenlerde çalışır. Boş bırakırsanız
+          ölçüm ve onay penceresi kapalı kalır.
+        </p>
+        <label className="mt-4 block text-xs font-medium text-ink-muted">
+          Ölçüm Kimliği
+          <input
+            name="ga_id"
+            defaultValue={settings.ga_id}
+            placeholder="G-XXXXXXXXXX"
+            autoComplete="off"
             className="mt-2 w-full rounded-2xl bg-white/5 border border-white/10 px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:outline-none focus:ring-2 focus:ring-accent"
           />
         </label>

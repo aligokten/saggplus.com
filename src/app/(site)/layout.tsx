@@ -1,6 +1,7 @@
 import AnimatedBackground from "@/components/AnimatedBackground";
 import Header from "@/components/Header";
 import AnnouncementBar from "@/components/AnnouncementBar";
+import Analytics from "@/components/Analytics";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { getSettings } from "@/lib/settings";
@@ -23,6 +24,7 @@ export default function SiteLayout({
         <Header announcementEnabled={announcementEnabled} />
         {children}
         <WhatsAppButton />
+        <Analytics gaId={settings.ga_id} />
       </div>
     </MotionProvider>
   );
